@@ -10,11 +10,11 @@ import { FAMILLE_FR, capteurDe, estimer, type AlerteRapport, type Contribution, 
 export type AlerteFiche = AlerteRapport & { debut: string; explication?: Contribution[] };
 
 const GRAVITE: Record<Rapport['gravite'], { couleur: string; fond: string; phrase: string }> = {
-  'Élevée': { couleur: '#C92A2A', fond: 'rgba(201, 42, 42, 0.10)', phrase: 'Agir tout de suite : mettre les produits en quarantaine puis vérifier.' },
+  'Élevée': { couleur: '#C2263A', fond: 'rgba(194, 38, 58, 0.10)', phrase: 'Agir tout de suite : mettre les produits en quarantaine puis vérifier.' },
   Moyenne: { couleur: '#D97706', fond: 'rgba(245, 158, 11, 0.14)', phrase: 'À traiter rapidement : vérifier le capteur et les produits.' },
-  'À vérifier': { couleur: '#475569', fond: 'rgba(100, 116, 139, 0.12)', phrase: 'Probable fausse alerte : contrôler avant toute action sur les produits.' },
+  'À vérifier': { couleur: '#43586A', fond: 'rgba(100, 116, 139, 0.12)', phrase: 'Probable fausse alerte : contrôler avant toute action sur les produits.' },
 };
-const ETAPE: Record<string, string> = { Immédiat: '#C92A2A', Vérification: '#D97706', Suivi: '#3B5BDB' };
+const ETAPE: Record<string, string> = { Immédiat: '#C2263A', Vérification: '#D97706', Suivi: '#0A7B8C' };
 
 export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rapport; al: AlerteFiche; seuil: number | null; onClose: () => void }) {
   const feuille = useRef<HTMLDivElement>(null);
@@ -42,7 +42,7 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
   ];
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-6" style={{ background: 'rgba(15, 23, 42, 0.55)' }}
+    <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-6" style={{ background: 'rgba(13, 31, 45, 0.55)' }}
       onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-label={titre} className="w-full max-w-[920px] max-h-full overflow-y-auto rounded-[16px]"
         style={{ background: 'var(--bg-base)', boxShadow: '0 24px 70px -20px rgba(0,0,0,0.55)' }}>
@@ -56,18 +56,18 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
         </div>
         <div className="p-3 sm:p-5">
         <div ref={feuille} className="vc-report mx-auto max-w-[860px] text-[14px] leading-relaxed"
-          style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #E5E9F2', borderRadius: 16, overflow: 'hidden', boxShadow: '0 10px 40px -18px rgba(15,23,42,0.35)' }}>
+          style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #DCE4EA', borderRadius: 16, overflow: 'hidden', boxShadow: '0 10px 40px -18px rgba(13,31,45,0.35)' }}>
 
           {/* Bandeau titre */}
-          <header className="px-6 sm:px-8 py-6" style={{ background: '#1E2A5A', color: '#FFFFFF' }}>
-            <div className="text-[12px] font-semibold uppercase tracking-[0.12em]" style={{ color: '#AFC0FF' }}>VigiloChain · Surveillance de la chaîne du froid</div>
+          <header className="px-6 sm:px-8 py-6" style={{ background: '#0D1F2D', color: '#FFFFFF' }}>
+            <div className="text-[12px] font-semibold uppercase tracking-[0.12em]" style={{ color: '#7FD8E5' }}>VigiloChain · Surveillance de la chaîne du froid</div>
             <h1 className="text-[28px] sm:text-[32px] leading-tight mt-1" style={{ color: '#FFFFFF' }}>Rapport d’alerte</h1>
-            <p className="mt-1 text-[15px]" style={{ color: '#D7DEFF' }}>Alerte du {dateFr(al.debut)} · capteur {cap} · statut : terminée après {minutes(al.duree_min)}</p>
+            <p className="mt-1 text-[15px]" style={{ color: '#CDEFF4' }}>Alerte du {dateFr(al.debut)} · capteur {cap} · statut : terminée après {minutes(al.duree_min)}</p>
           </header>
 
           {/* Gravité */}
           <div className="px-6 sm:px-8 py-4 flex flex-wrap items-center gap-x-5 gap-y-1" style={{ background: g.fond, borderBottom: `3px solid ${g.couleur}` }}>
-            <div className="text-[13px] font-semibold uppercase tracking-wide" style={{ color: '#475569' }}>Gravité</div>
+            <div className="text-[13px] font-semibold uppercase tracking-wide" style={{ color: '#43586A' }}>Gravité</div>
             <div className="text-[26px] font-bold leading-none" style={{ color: g.couleur }}>{rap.gravite}</div>
             <div className="text-[14.5px] font-medium" style={{ color: '#1E293B' }}>{g.phrase}</div>
           </div>
@@ -76,10 +76,10 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
             {/* Chiffres clés */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {cles.map(c => (
-                <div key={c.k} className="rounded-[12px] p-3.5" style={{ background: '#F6F8FC', border: '1px solid #E5E9F2' }}>
-                  <div className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: '#64748B' }}><span style={{ color: '#3B5BDB' }}>{c.icone}</span>{c.k}</div>
-                  <div className="text-[19px] font-bold mt-1 leading-tight" style={{ color: '#0F172A' }}>{c.v}</div>
-                  {c.s && <div className="text-[12px] mt-0.5" style={{ color: '#64748B' }}>{c.s}</div>}
+                <div key={c.k} className="rounded-[12px] p-3.5" style={{ background: '#F3F7F9', border: '1px solid #DCE4EA' }}>
+                  <div className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: '#6A7E8E' }}><span style={{ color: '#0A7B8C' }}>{c.icone}</span>{c.k}</div>
+                  <div className="text-[19px] font-bold mt-1 leading-tight" style={{ color: '#0D1F2D' }}>{c.v}</div>
+                  {c.s && <div className="text-[12px] mt-0.5" style={{ color: '#6A7E8E' }}>{c.s}</div>}
                 </div>
               ))}
             </div>
@@ -92,9 +92,9 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
                   <p>{rap.hypothese}</p>
                   {al.vraie && est.famille !== 'indetermine' && (
                     <div className="mt-2.5 flex items-center gap-3">
-                      <span className="text-[12.5px] shrink-0" style={{ color: '#64748B' }}>Confiance</span>
+                      <span className="text-[12.5px] shrink-0" style={{ color: '#6A7E8E' }}>Confiance</span>
                       <div className="flex-1"><Meter value={est.confiance * 100} /></div>
-                      <span className="tabular-nums text-[13px] font-bold" style={{ color: '#0F172A' }}>{pct(est.confiance, 0)}</span>
+                      <span className="tabular-nums text-[13px] font-bold" style={{ color: '#0D1F2D' }}>{pct(est.confiance, 0)}</span>
                     </div>
                   )}
                 </Bloc>
@@ -102,20 +102,20 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
               <Bloc n={3} titre="Pourquoi le modèle a alerté">
                 {expl.length ? (
                   <>
-                    <p className="mb-2 text-[12.5px]" style={{ color: '#64748B' }}>Signaux qui ont le plus pesé : plus la barre est longue, plus le signal a pesé.</p>
+                    <p className="mb-2 text-[12.5px]" style={{ color: '#6A7E8E' }}>Signaux qui ont le plus pesé : plus la barre est longue, plus le signal a pesé.</p>
                     <ul className="space-y-2.5">
                       {expl.map(c => (
                         <li key={c.feature}>
                           <div className="flex justify-between gap-3 text-[13px]">
-                            <span style={{ color: '#0F172A' }}>{c.libelle}</span>
-                            <span className="tabular-nums shrink-0 font-semibold">{nf(c.valeur, 2)} <span className="font-normal" style={{ color: '#64748B' }}>(normal : {nf(c.valeur_normale, 2)})</span></span>
+                            <span style={{ color: '#0D1F2D' }}>{c.libelle}</span>
+                            <span className="tabular-nums shrink-0 font-semibold">{nf(c.valeur, 2)} <span className="font-normal" style={{ color: '#6A7E8E' }}>(normal : {nf(c.valeur_normale, 2)})</span></span>
                           </div>
                           <div className="mt-1"><Meter value={(c.shap / maxShap) * 100} /></div>
                         </li>
                       ))}
                     </ul>
                   </>
-                ) : <p style={{ color: '#64748B' }}>Pas d’explication détaillée disponible pour cette alerte.</p>}
+                ) : <p style={{ color: '#6A7E8E' }}>Pas d’explication détaillée disponible pour cette alerte.</p>}
               </Bloc>
             </div>
 
@@ -129,7 +129,7 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
                     </div>
                     <ul className="p-3.5 space-y-2 text-[13.5px]">
                       {e.items.map(it => (
-                        <li key={it} className="flex gap-2"><span className="shrink-0 mt-[3px] w-3.5 h-3.5 rounded-[3px]" style={{ border: '1.5px solid #64748B' }} />{it}</li>
+                        <li key={it} className="flex gap-2"><span className="shrink-0 mt-[3px] w-3.5 h-3.5 rounded-[3px]" style={{ border: '1.5px solid #6A7E8E' }} />{it}</li>
                       ))}
                     </ul>
                   </div>
@@ -143,14 +143,14 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
                 {['Nom de l’opérateur', 'Date et heure', 'Décision prise', 'Signature'].map(k => (
                   <div key={k}>
                     <div className="h-7" style={{ borderBottom: '1.5px solid #94A3B8' }} />
-                    <div className="text-[12px] mt-1" style={{ color: '#64748B' }}>{k}</div>
+                    <div className="text-[12px] mt-1" style={{ color: '#6A7E8E' }}>{k}</div>
                   </div>
                 ))}
               </div>
             </Bloc>
           </div>
 
-          <footer className="px-6 sm:px-8 py-3.5 text-[12px]" style={{ background: '#F6F8FC', borderTop: '1px solid #E5E9F2', color: '#64748B' }}>
+          <footer className="px-6 sm:px-8 py-3.5 text-[12px]" style={{ background: '#F3F7F9', borderTop: '1px solid #DCE4EA', color: '#6A7E8E' }}>
             Actions suggérées, à confirmer par un opérateur. La cause est une estimation d’après les signaux du modèle, qui répond seulement
             « attaque » ou « normal ». Document généré par VigiloChain le {dateFr(new Date().toISOString())}.
           </footer>
@@ -165,8 +165,8 @@ export default function RapportAlerte({ rap, al, seuil, onClose }: { rap: Rappor
 function Bloc({ n, titre, children }: { n: number; titre: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="flex items-center gap-2 text-[16px] font-bold mb-2" style={{ color: '#0F172A', fontFamily: 'inherit' }}>
-        <span className="w-6 h-6 rounded-full flex items-center justify-center text-[12.5px]" style={{ background: '#3B5BDB', color: '#FFFFFF' }}>{n}</span>{titre}
+      <h2 className="flex items-center gap-2 text-[16px] font-bold mb-2" style={{ color: '#0D1F2D', fontFamily: 'inherit' }}>
+        <span className="w-6 h-6 rounded-full flex items-center justify-center text-[12.5px]" style={{ background: '#0A7B8C', color: '#FFFFFF' }}>{n}</span>{titre}
       </h2>
       <div>{children}</div>
     </section>

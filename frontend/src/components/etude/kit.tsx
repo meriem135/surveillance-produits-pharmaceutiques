@@ -48,21 +48,21 @@ export function usePalette() {
   const dark = theme === 'dark';
   return {
     dark,
-    series: dark ? ['#8AA4FF', '#C9D0E0', '#8190AA', '#B7A3FF', '#FDBA74', '#5F6C86']
-      : ['#3B5BDB', '#334155', '#94A3B8', '#7048E8', '#C2410C', '#CBD5E1'],
-    ink: dark ? '#E8EDF7' : '#0F172A',
-    grid: dark ? '#232D46' : '#E8ECF4',
-    axis: dark ? '#AAB5CA' : '#475569',
-    attack: dark ? 'rgba(255, 135, 135,0.22)' : 'rgba(201, 42, 42,0.12)',
-    attackLine: dark ? '#FF8787' : '#C92A2A',
+    series: dark ? ['#4FC3D4', '#C6D4DE', '#7F96A7', '#8FB0CB', '#FDBA74', '#4A6378']
+      : ['#0A7B8C', '#2B4255', '#93A6B4', '#3E5C76', '#C2410C', '#C9D5DD'],
+    ink: dark ? '#E6EEF3' : '#0D1F2D',
+    grid: dark ? '#1C3244' : '#E3EAEF',
+    axis: dark ? '#A3B7C6' : '#43586A',
+    attack: dark ? 'rgba(255, 122, 136, 0.22)' : 'rgba(194, 38, 58, 0.12)',
+    attackLine: dark ? '#FF7A88' : '#C2263A',
     alert: dark ? '#FBBF24' : '#F59E0B',
-    ok: dark ? '#8AA4FF' : '#3B5BDB',
-    danger: dark ? '#FF8787' : '#C92A2A',
+    ok: dark ? '#4FC3D4' : '#0A7B8C',
+    danger: dark ? '#FF7A88' : '#C2263A',
   };
 }
 
 export const tooltipStyle = {
-  contentStyle: { background: 'var(--bg-panel)', border: '1px solid var(--border-strong)', borderRadius: 10, fontSize: 12.5, boxShadow: 'var(--shadow-pop)', color: 'var(--text-primary)' },
+  contentStyle: { background: 'var(--bg-panel)', border: '1px solid var(--border-strong)', borderRadius: 8, fontSize: 12.5, boxShadow: 'var(--shadow-pop)', color: 'var(--text-primary)' },
   labelStyle: { color: 'var(--text-secondary)' },
 };
 
@@ -116,7 +116,7 @@ export function PageHeader({ title, subtitle, onRefresh, loading, children }: {
   return (
     <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 pb-1">
       <div className="min-w-0">
-        <h1 className="text-[30px] sm:text-[34px] leading-[1.05]" style={{ color: 'var(--text-primary)' }}>{title}</h1>
+        <h1 className="text-[30px] sm:text-[36px] leading-[1.05]" style={{ color: 'var(--text-primary)' }}>{title}</h1>
         {subtitle && <p className="text-[15px] mt-2 max-w-[68ch] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{subtitle}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -188,7 +188,7 @@ export function Stat({ label, value, unit, sub, tone, alarm }: {
 
 export function Empty({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-start gap-2.5 rounded-[3px] p-4 text-sm" style={{ background: 'var(--bg-subtle)', color: 'var(--text-secondary)', border: '1px dashed var(--border-strong)' }}>
+    <div className="flex items-start gap-2.5 rounded-[8px] p-4 text-sm" style={{ background: 'var(--bg-subtle)', color: 'var(--text-secondary)', border: '1px dashed var(--border-strong)' }}>
       <Info className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--text-muted)' }} />
       <div>{children}</div>
     </div>

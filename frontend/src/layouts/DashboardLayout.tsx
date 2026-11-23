@@ -93,32 +93,27 @@ export default function DashboardLayout() {
   }, [logout, navigate]);
 
   const sidebar = (
-    <nav aria-label="Navigation principale" className="flex flex-col h-full">
-      <div className="flex items-center px-5 h-[60px] shrink-0" style={{ borderBottom: '1px solid var(--border)' }}>
+    <nav aria-label="Navigation principale" className="vc-nav flex flex-col h-full">
+      <div className="flex items-center px-5 h-[64px] shrink-0" style={{ borderBottom: '1px solid var(--nav-border)' }}>
         <button onClick={() => navigate('/')} aria-label="Accueil VigiloChain" className="rounded-sm">
-          <Wordmark sub="Chaîne du froid" />
+          <Wordmark sub="Chaîne du froid" onDark />
         </button>
       </div>
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      <div className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
         {NAV_GROUPS.map(group => {
           const items = group.items.filter(i => i.roles.includes(role));
           if (!items.length) return null;
           return (
             <div key={group.title}>
-              <div className="px-3 mb-1.5 text-[12.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>{group.title}</div>
+              <div className="vc-nav-group">{group.title}</div>
               <div className="space-y-0.5">
                 {items.map(item => {
                   const active = location.pathname.startsWith(item.path);
                   const Icon = item.icon;
                   return (
                     <NavLink key={item.path} to={item.path} title={item.hint} aria-current={active ? 'page' : undefined}
-                      className="flex items-center gap-3 px-3 h-10 rounded-[10px] text-[14px] no-underline relative transition-colors hover:bg-[var(--bg-subtle)]"
-                      style={{
-                        color: active ? 'var(--accent-primary)' : 'var(--text-secondary)',
-                        fontWeight: active ? 600 : 500,
-                        background: active ? 'color-mix(in srgb, var(--accent-primary) 11%, transparent)' : undefined,
-                      }}>
-                      <Icon className="w-[18px] h-[18px] shrink-0" style={{ color: active ? 'var(--accent-primary)' : 'var(--text-muted)' }} />
+                      className="vc-nav-link">
+                      <Icon />
                       <span className="truncate">{item.label}</span>
                     </NavLink>
                   );
@@ -136,17 +131,17 @@ export default function DashboardLayout() {
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: 'var(--bg-base)' }}>
       {/* Barre latérale (bureau) */}
-      <aside className="hidden lg:block w-[244px] shrink-0" style={{ background: 'var(--bg-sidebar)', borderRight: '1px solid var(--border)' }}>
+      <aside className="hidden lg:block w-[248px] shrink-0" style={{ background: 'var(--bg-sidebar)' }}>
         {sidebar}
       </aside>
 
       {/* Tiroir (téléphone / tablette) */}
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="absolute inset-0" style={{ background: 'rgba(16,22,28,0.55)' }} onClick={() => setDrawer(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw]" style={{ background: 'var(--bg-sidebar)', borderRight: '1px solid var(--border)' }}>
-            <button className="absolute right-3 top-4 p-1.5 rounded-[3px]" onClick={() => setDrawer(false)} aria-label="Fermer le menu"
-              style={{ color: 'var(--text-secondary)' }}>
+          <div className="absolute inset-0" style={{ background: 'rgba(7,17,26,0.6)' }} onClick={() => setDrawer(false)} />
+          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw]" style={{ background: 'var(--bg-sidebar)' }}>
+            <button className="absolute right-3 top-4 p-1.5 rounded-[6px] z-10" onClick={() => setDrawer(false)} aria-label="Fermer le menu"
+              style={{ color: 'var(--nav-text)' }}>
               <X className="w-5 h-5" />
             </button>
             {sidebar}
@@ -155,9 +150,9 @@ export default function DashboardLayout() {
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="flex items-center gap-3 px-4 sm:px-6 h-[60px] shrink-0 z-10"
+        <header className="flex items-center gap-3 px-4 sm:px-8 h-[64px] shrink-0 z-10"
           style={{ background: 'var(--bg-panel)', borderBottom: '1px solid var(--border)' }}>
-          <button className="lg:hidden p-1.5 -ml-1.5 rounded-[3px]" onClick={() => setDrawer(true)} aria-label="Ouvrir le menu"
+          <button className="lg:hidden p-1.5 -ml-1.5 rounded-[6px]" onClick={() => setDrawer(true)} aria-label="Ouvrir le menu"
             style={{ color: 'var(--text-primary)' }}>
             <Menu className="w-5 h-5" />
           </button>
@@ -168,7 +163,7 @@ export default function DashboardLayout() {
           </div>
 
           <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="h-9 px-3 inline-flex items-center gap-1.5 rounded-full border text-[13px] hover:bg-[var(--bg-subtle)] transition-colors"
+            className="h-9 px-3 inline-flex items-center gap-1.5 rounded-[8px] border text-[13px] hover:bg-[var(--bg-subtle)] transition-colors"
             style={{ borderColor: 'var(--border-strong)', color: 'var(--text-secondary)' }}
             aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
             title={theme === 'dark' ? 'Thème clair' : 'Thème sombre'}>
@@ -178,10 +173,10 @@ export default function DashboardLayout() {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="flex items-center gap-2 h-10 pl-1 pr-3 rounded-full border hover:bg-[var(--bg-subtle)] transition-colors" style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
+              <button className="flex items-center gap-2 h-10 pl-1 pr-3 rounded-[8px] border hover:bg-[var(--bg-subtle)] transition-colors" style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
                 aria-label={`Compte ${user?.username ?? ''}`}>
-                <span className="w-8 h-8 rounded-full flex items-center justify-center text-[12.5px] font-semibold"
-                  style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-purple))', color: '#fff', fontFamily: 'var(--display)' }}>
+                <span className="w-8 h-8 rounded-[6px] flex items-center justify-center text-[12.5px] font-semibold"
+                  style={{ background: 'var(--bg-sidebar)', color: 'var(--nav-active)', fontFamily: 'var(--display)' }}>
                   {(user?.username ?? '?').slice(0, 2).toUpperCase()}
                 </span>
                 <span className="hidden sm:flex flex-col items-start leading-tight">

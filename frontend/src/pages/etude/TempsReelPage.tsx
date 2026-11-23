@@ -144,7 +144,7 @@ export default function TempsReelPage() {
   const calques = (
     <>
       {attaques.map((b, i) => <ReferenceArea key={`a${i}`} x1={b.a} x2={b.b} fill={pal.attackLine} fillOpacity={0.14} stroke="none" ifOverflow="visible" />)}
-      {alertes.map((b, i) => <ReferenceArea key={`l${i}`} x1={b.a} x2={b.b} fill={pal.alert} fillOpacity={0.22} stroke="none" ifOverflow="visible" />)}
+      {alertes.map((b, i) => <ReferenceArea key={`l${i}`} x1={b.a} x2={b.b} fill={pal.alert} fillOpacity={0.16} stroke="none" ifOverflow="visible" />)}
     </>
   );
   const etat = {
@@ -277,7 +277,7 @@ export default function TempsReelPage() {
         </Section>
         <Section title="Journal des alertes" subtitle="Début et fin de chaque alerte, comparée à la réalité.">
           {debutEnCours != null && (
-            <div className="mb-3 rounded-[12px] p-3 text-[13.5px]" style={{ background: 'rgba(201, 42, 42, 0.08)', border: '1px solid var(--accent-danger)' }}>
+            <div className="mb-3 rounded-[12px] p-3 text-[13.5px]" style={{ background: 'rgba(194, 38, 58, 0.08)', border: '1px solid var(--accent-danger)' }}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span><State kind="manque">Alerte en cours</State> <strong className="ml-1" style={{ color: 'var(--text-primary)' }}>depuis {nf(dureeEnCours, 1)}&#160;min</strong></span>
                 {prise

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { Wordmark } from './BandMark';
+import TraceIllustration from './TraceIllustration';
 
 /** Mise en page commune des écrans Connexion / Création de compte. */
 export default function AuthShell({ title, subtitle, children, footer, topLink }: {
@@ -11,13 +12,14 @@ export default function AuthShell({ title, subtitle, children, footer, topLink }
   const { theme, setTheme } = useTheme();
   return (
     <div className="min-h-screen grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" style={{ background: 'var(--bg-base)' }}>
-      {/* Panneau de présentation, sur fond de papier d'enregistreur */}
-      <aside className="hidden lg:flex flex-col justify-between p-12 vc-paper !border-0 !border-r !rounded-none" style={{ borderColor: 'var(--border)' }}>
-        <Link to="/" className="no-underline self-start" aria-label="VigiloChain, accueil"><Wordmark sub="Chaîne du froid" /></Link>
-        <div className="max-w-md vc-fiche p-7">
-          <h1 className="text-[40px] leading-[1.02]" style={{ color: 'var(--text-primary)' }}>
+      {/* Panneau de présentation : la courbe de l'enregistreur sur fond nuit */}
+      <aside className="vc-nav hidden lg:flex flex-col justify-between p-12">
+        <Link to="/" className="no-underline self-start" aria-label="VigiloChain, accueil"><Wordmark sub="Chaîne du froid" onDark /></Link>
+        <div className="max-w-xl">
+          <h1 className="text-[40px] leading-[1.04]" style={{ color: '#fff' }}>
             Les mesures de la chaîne du froid <span className="whitespace-nowrap">sont-elles vraies&nbsp;?</span>
           </h1>
+          <TraceIllustration className="w-full h-auto mt-10" />
         </div>
         <div />
       </aside>
@@ -29,7 +31,7 @@ export default function AuthShell({ title, subtitle, children, footer, topLink }
           <div className="flex items-center gap-2 ml-auto">
             <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-              className="h-9 w-9 flex items-center justify-center rounded-[4px] border" style={{ borderColor: 'var(--border-strong)', color: 'var(--text-secondary)' }}>
+              className="h-9 w-9 flex items-center justify-center rounded-[8px] border" style={{ borderColor: 'var(--border-strong)', color: 'var(--text-secondary)' }}>
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <Link to={topLink.to} className="vc-btn no-underline">{topLink.label}</Link>
@@ -37,7 +39,7 @@ export default function AuthShell({ title, subtitle, children, footer, topLink }
         </div>
         <div className="flex-1 flex items-center justify-center px-5 pb-12">
           <div className="w-full max-w-[400px]">
-            <h2 className="text-[34px] leading-tight" style={{ color: 'var(--text-primary)' }}>{title}</h2>
+            <h2 className="text-[34px] leading-tight font-bold" style={{ color: 'var(--text-primary)' }}>{title}</h2>
             <p className="text-[15px] mt-1.5 mb-7" style={{ color: 'var(--text-secondary)' }}>{subtitle}</p>
             {children}
             {footer && <div className="mt-8 pt-5 text-[14.5px] text-center" style={{ borderTop: '1px solid var(--border)', color: 'var(--text-secondary)' }}>{footer}</div>}
@@ -60,7 +62,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export const inputClass =
-  'w-full h-11 px-3.5 rounded-[12px] text-[15px] outline-none border transition-shadow bg-[var(--bg-panel)] border-[var(--border-strong)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-glow)]';
+  'w-full h-11 px-3.5 rounded-[8px] text-[15px] outline-none border transition-shadow bg-[var(--bg-panel)] border-[var(--border-strong)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-glow)]';
 
 export const primaryButtonClass =
-  'w-full h-11 rounded-[12px] text-[15px] font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60 bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] hover:brightness-110 shadow-[0_8px_20px_-8px_var(--accent-primary)] transition';
+  'w-full h-11 rounded-[8px] text-[15px] font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60 bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] hover:brightness-110 transition';

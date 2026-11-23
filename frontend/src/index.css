@@ -1,91 +1,100 @@
 @import "tailwindcss";
 
 /* ══════════════════════════════════════════════════════════════════════
-   VigiloChain : interface claire et moderne
+   VigiloChain : poste de surveillance de la chaîne du froid
 
-   Fond doux, cartes blanches aux angles arrondis et ombres légères, un
-   seul accent indigo. Les couleurs d'état gardent leur sens :
-     - indigo : conforme / détecteur ;
-     - ambre  : alerte levée par le modèle ;
-     - rouge  : attaque réelle, détection manquée, erreur.
-   Typographie : Inter (texte) et Plus Jakarta Sans (titres).
+   Identité « instrument » : fond givré bleu-gris, panneaux plats aux filets
+   fins, colonne de navigation bleu nuit comme la façade d'un enregistreur.
+   Une seule couleur d'accent, le bleu glacier, qui sert aussi à la plage
+   2–8 °C. Les couleurs d'état gardent leur sens :
+     - glacier : conforme / détecté ;
+     - ambre   : alerte levée par le modèle ;
+     - rouge   : attaque réelle, détection manquée, erreur.
+   Typographie : Archivo (titres, chiffres) et IBM Plex Sans (texte).
    ══════════════════════════════════════════════════════════════════════ */
 :root, [data-theme="light"] {
   color-scheme: light;
-  --bg-base:    #F4F6FB;
+  --bg-base:    #EDF2F5;
   --bg-panel:   #FFFFFF;
   --bg-card:    #FFFFFF;
-  --bg-subtle:  #F1F4FA;
-  --bg-sidebar: #FFFFFF;
-  --border:     #E5E9F2;
-  --border-strong: #CFD6E4;
-  --text-primary:   #0F172A;
-  --text-secondary: #475569;
-  --text-muted:     #6B7689;
-  --accent-primary: #3B5BDB;
+  --bg-subtle:  #F3F7F9;
+  --bg-sidebar: #0D1F2D;
+  --border:     #DCE4EA;
+  --border-strong: #C3D0D9;
+  --text-primary:   #0D1F2D;
+  --text-secondary: #43586A;
+  --text-muted:     #6A7E8E;
+  --accent-primary: #0A7B8C;
   --accent-primary-fg: #FFFFFF;
-  --accent-success: #3B5BDB;
-  --accent-danger:  #C92A2A;
+  --accent-success: #0A7B8C;
+  --accent-danger:  #C2263A;
   --accent-warning: #B45309;
   --alarm-amber-fill: #F59E0B;
-  --accent-purple:  #7048E8;
+  --accent-purple:  #3E5C76;
   --accent-pink:    #C2410C;
-  --accent-glow:    rgba(59, 91, 219, 0.14);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -8px rgba(15, 23, 42, 0.08);
-  --shadow-pop:  0 10px 30px -10px rgba(15, 23, 42, 0.18);
-  --chart-grid: #E8ECF4;
-  --paper-line: rgba(59, 91, 219, 0.04);
-  --paper-line-major: rgba(59, 91, 219, 0.08);
-  --band: rgba(59, 91, 219, 0.12);
-  --radius: 14px;
+  --accent-glow:    rgba(10, 123, 140, 0.14);
+  --shadow-card: 0 1px 0 rgba(13, 31, 45, 0.04);
+  --shadow-pop:  0 12px 32px -12px rgba(13, 31, 45, 0.28);
+  --chart-grid: #E3EAEF;
+  --paper-line: rgba(10, 123, 140, 0.045);
+  --paper-line-major: rgba(10, 123, 140, 0.09);
+  --band: rgba(10, 123, 140, 0.12);
+  --radius: 10px;
+  /* Colonne de navigation (toujours sombre) */
+  --nav-text: #A9BCCA;
+  --nav-muted: #6F8798;
+  --nav-hover: rgba(255, 255, 255, 0.06);
+  --nav-active-bg: rgba(79, 195, 212, 0.14);
+  --nav-active: #7FD8E5;
+  --nav-border: rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-base:    #0B1020;
-  --bg-panel:   #131A2D;
-  --bg-card:    #131A2D;
-  --bg-subtle:  #1A2238;
-  --bg-sidebar: #0F1527;
-  --border:     #222C45;
-  --border-strong: #34415F;
-  --text-primary:   #E8EDF7;
-  --text-secondary: #AAB5CA;
-  --text-muted:     #8190AA;
-  --accent-primary: #8AA4FF;
-  --accent-primary-fg: #0B1020;
-  --accent-success: #8AA4FF;
-  --accent-danger:  #FF8787;
+  --bg-base:    #0A1620;
+  --bg-panel:   #102231;
+  --bg-card:    #102231;
+  --bg-subtle:  #15293A;
+  --bg-sidebar: #07111A;
+  --border:     #1E3547;
+  --border-strong: #2C4A60;
+  --text-primary:   #E6EEF3;
+  --text-secondary: #A3B7C6;
+  --text-muted:     #7F96A7;
+  --accent-primary: #4FC3D4;
+  --accent-primary-fg: #06202A;
+  --accent-success: #4FC3D4;
+  --accent-danger:  #FF7A88;
   --accent-warning: #FBBF24;
   --alarm-amber-fill: #F59E0B;
-  --accent-purple:  #B7A3FF;
+  --accent-purple:  #8FB0CB;
   --accent-pink:    #FDBA74;
-  --accent-glow:    rgba(138, 164, 255, 0.18);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -10px rgba(0, 0, 0, 0.5);
-  --shadow-pop:  0 12px 32px -10px rgba(0, 0, 0, 0.6);
-  --chart-grid: #232D46;
-  --paper-line: rgba(138, 164, 255, 0.04);
-  --paper-line-major: rgba(138, 164, 255, 0.08);
-  --band: rgba(138, 164, 255, 0.16);
+  --accent-glow:    rgba(79, 195, 212, 0.18);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.25);
+  --shadow-pop:  0 14px 36px -12px rgba(0, 0, 0, 0.7);
+  --chart-grid: #1C3244;
+  --paper-line: rgba(79, 195, 212, 0.04);
+  --paper-line-major: rgba(79, 195, 212, 0.085);
+  --band: rgba(79, 195, 212, 0.16);
 }
 
 @theme {
-  --color-bg-base:      #F4F6FB;
+  --color-bg-base:      #EDF2F5;
   --color-bg-panel:     #FFFFFF;
   --color-bg-card:      #FFFFFF;
-  --color-bg-sidebar:   #FFFFFF;
-  --color-border:       #E5E9F2;
-  --color-border-panel: #E5E9F2;
-  --color-text-primary:   #0F172A;
-  --color-text-secondary: #475569;
-  --color-accent-cyan:    #3B5BDB;
-  --color-accent-green:   #3B5BDB;
-  --color-accent-red:     #C92A2A;
+  --color-bg-sidebar:   #0D1F2D;
+  --color-border:       #DCE4EA;
+  --color-border-panel: #DCE4EA;
+  --color-text-primary:   #0D1F2D;
+  --color-text-secondary: #43586A;
+  --color-accent-cyan:    #0A7B8C;
+  --color-accent-green:   #0A7B8C;
+  --color-accent-red:     #C2263A;
   --color-accent-orange:  #B45309;
-  --color-accent-purple:  #7048E8;
+  --color-accent-purple:  #3E5C76;
   --breakpoint-3xl: 112.5rem;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
@@ -109,8 +118,8 @@
   --color-accent-glow: var(--accent-glow);
   --accent-red: var(--accent-danger);
   --accent-orange: var(--accent-warning);
-  --display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --body: "Inter", system-ui, sans-serif;
+  --display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────── */
@@ -125,7 +134,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.015em; }
+h2, h3 { font-weight: 600; }
 code, pre, kbd { font-family: var(--font-mono); font-size: 0.9em; }
 code { background: var(--bg-subtle); padding: 1px 6px; border-radius: 6px; }
 .font-mono { font-family: var(--body); font-variant-numeric: tabular-nums; }
@@ -134,7 +144,7 @@ code { background: var(--bg-subtle); padding: 1px 6px; border-radius: 6px; }
 .tabular, .tabular-nums { font-variant-numeric: tabular-nums; }
 ::selection { background: color-mix(in srgb, var(--accent-primary) 25%, transparent); }
 
-:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; border-radius: 6px; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -144,39 +154,46 @@ code { background: var(--bg-subtle); padding: 1px 6px; border-radius: 6px; }
 @layer components {
 /* ─── Composants de la plateforme ───────────────────────────────────── */
 
-/* Carte : fond blanc, angles arrondis, ombre légère. */
+/* Panneau : fond plein, filet fin, angles peu arrondis, pas d'ombre portée. */
 .vc-card, .vc-panel {
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }
-/* Fiche : carte principale d'une page, avec un dégradé discret en tête. */
+/* Fiche : panneau principal d'une page, marqué par la plage 2–8 °C en tête (filet glacier). */
 .vc-fiche {
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 9%, transparent), transparent 55%),
-    var(--bg-panel);
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, var(--border));
-  border-radius: 18px;
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.vc-fiche::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, transparent 0 18%, var(--accent-primary) 18% 62%, transparent 62%),
+              var(--border);
 }
 .vc-panel-head { border-bottom: 1px solid var(--border); }
+.vc-panel-head h2 { font-size: 18px !important; }
 .vc-panel-foot {
   border-top: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text-muted);
   font-size: 12.5px;
 }
+.vc-panel-foot code { background: transparent; padding: 0; font-size: 11.5px; }
 
-.vc-kicker { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+.vc-kicker { font-size: 12.5px; font-weight: 600; color: var(--accent-primary); }
 
-/* Lectures chiffrées : une rangée de mini-cartes séparées par un filet. */
+/* Lectures chiffrées : une rangée de cases séparées par un filet, comme un afficheur. */
 .vc-readouts { display: grid; background: var(--border); gap: 1px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); }
 .vc-readouts > * { background: var(--bg-panel); padding: 16px 18px 17px; min-width: 0; }
-.vc-readout-value { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.vc-readout-value { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .vc-readout-unit { font-family: var(--body); font-weight: 500; font-size: 14px; color: var(--text-secondary); margin-left: 4px; letter-spacing: 0; }
 
-/* Fond des courbes : quadrillage très léger. */
+/* Fond des courbes : papier d'enregistreur. */
 .vc-paper {
   background-color: var(--bg-panel);
   background-image:
@@ -186,36 +203,34 @@ code { background: var(--bg-subtle); padding: 1px 6px; border-radius: 6px; }
     linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
   background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 /* Boutons */
 .vc-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px;
-  border-radius: 10px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  border-radius: 8px; font-size: 14px; font-weight: 500; white-space: nowrap;
   border: 1px solid var(--border-strong); background: var(--bg-panel); color: var(--text-primary);
-  transition: background .15s, border-color .15s, box-shadow .15s, transform .1s;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
 }
-.vc-btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--text-muted); }
+.vc-btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--accent-primary); color: var(--accent-primary); }
 .vc-btn:active:not(:disabled) { transform: translateY(1px); }
 .vc-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .vc-btn-primary {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 92%, white), var(--accent-primary));
-  border-color: var(--accent-primary); color: var(--accent-primary-fg);
-  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent-primary) 70%, transparent);
+  background: var(--accent-primary); border-color: var(--accent-primary); color: var(--accent-primary-fg); font-weight: 600;
 }
-.vc-btn-primary:hover:not(:disabled) { background: var(--accent-primary); border-color: var(--accent-primary); filter: brightness(1.06); }
+.vc-btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-primary) 86%, var(--text-primary)); border-color: transparent; color: var(--accent-primary-fg); }
 .vc-btn-danger { color: var(--accent-danger); }
+.vc-btn-danger:hover:not(:disabled) { color: var(--accent-danger); border-color: var(--accent-danger); }
 
 /* Sélecteur segmenté */
-.vc-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
-.vc-seg > button { padding: 6px 13px; font-size: 13.5px; font-weight: 500; color: var(--text-secondary); border-radius: 9px; transition: background .15s, color .15s; }
-.vc-seg > button[aria-pressed="true"] { background: var(--bg-panel); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+.vc-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 9px; background: var(--bg-subtle); border: 1px solid var(--border); }
+.vc-seg > button { padding: 6px 13px; font-size: 13.5px; font-weight: 500; color: var(--text-secondary); border-radius: 6px; transition: background .15s, color .15s; }
+.vc-seg > button[aria-pressed="true"] { background: var(--bg-panel); color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent-primary), 0 1px 2px rgba(13, 31, 45, 0.1); }
 .vc-seg > button:hover:not([aria-pressed="true"]) { color: var(--text-primary); }
 
 .vc-input, .vc-select {
-  height: 38px; padding: 0 12px; border-radius: 10px; font-size: 14px;
+  height: 38px; padding: 0 12px; border-radius: 8px; font-size: 14px;
   background: var(--bg-panel); border: 1px solid var(--border-strong); color: var(--text-primary);
   transition: border-color .15s, box-shadow .15s;
 }
@@ -225,14 +240,14 @@ code { background: var(--bg-subtle); padding: 1px 6px; border-radius: 6px; }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 table th { font-weight: 600; }
 .vc-table th {
-  text-align: left; font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+  text-align: left; font-size: 12.5px; font-weight: 500; color: var(--text-muted);
   padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; background: var(--bg-subtle);
 }
-.vc-table th:first-child { border-top-left-radius: 10px; }
-.vc-table th:last-child { border-top-right-radius: 10px; }
+.vc-table th:first-child { border-top-left-radius: 6px; }
+.vc-table th:last-child { border-top-right-radius: 6px; }
 .vc-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text-primary); }
 .vc-table tbody tr:last-child td { border-bottom: none; }
-.vc-table tbody tr:hover td { background: color-mix(in srgb, var(--accent-primary) 5%, transparent); }
+.vc-table tbody tr:hover td { background: color-mix(in srgb, var(--accent-primary) 6%, transparent); }
 .vc-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Pastille d'état */
@@ -241,7 +256,7 @@ table th { font-weight: 600; }
 /* Registre des épisodes */
 .vc-tally { display: flex; flex-wrap: wrap; gap: 3px; }
 .vc-tally > i {
-  display: block; width: 12px; height: 18px; border-radius: 4px;
+  display: block; width: 10px; height: 18px; border-radius: 2px;
   background: var(--accent-primary);
 }
 .vc-tally > i[data-miss] {
@@ -252,11 +267,11 @@ table th { font-weight: 600; }
 .vc-tally-animate > i { animation: tally-in 0.28s ease-out both; transform-origin: bottom; }
 
 /* Bande de plage 2–8 °C */
-.vc-band { background: var(--band); border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, transparent); }
+.vc-band { background: var(--band); border-radius: 4px; border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, transparent); }
 
 /* Barre de mesure */
-.vc-meter { height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
-.vc-meter > span { display: block; height: 100%; border-radius: 999px; transition: width .4s ease; }
+.vc-meter { height: 6px; background: var(--bg-subtle); border-radius: 2px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--border); }
+.vc-meter > span { display: block; height: 100%; border-radius: 2px; transition: width .4s ease; }
 
 }
 
@@ -266,7 +281,7 @@ table th { font-weight: 600; }
 .recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--border-strong); }
 .recharts-default-tooltip {
   background: var(--bg-panel) !important; border: 1px solid var(--border-strong) !important;
-  border-radius: 10px !important; color: var(--text-primary); font-size: 12.5px; box-shadow: var(--shadow-pop);
+  border-radius: 8px !important; color: var(--text-primary); font-size: 12.5px; box-shadow: var(--shadow-pop);
 }
 .recharts-legend-item-text { color: var(--text-secondary) !important; }
 .vc-paper .recharts-cartesian-grid { display: none; }
@@ -327,3 +342,29 @@ td .vc-tally { gap: 2px; flex-wrap: nowrap; }
 @media (max-width: 1023.98px) {
   .vc-readouts.grid-cols-2 > :last-child:nth-child(odd) { grid-column: span 2; }
 }
+
+/* ─── Colonne de navigation (façade d'enregistreur) ─────────────────── */
+.vc-nav { background: var(--bg-sidebar); color: var(--nav-text); }
+.vc-nav-group { padding: 0 12px; margin-bottom: 6px; font-size: 12px; font-weight: 500; color: var(--nav-muted); }
+.vc-nav-link {
+  position: relative; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px;
+  border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--nav-text); text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.vc-nav-link svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--nav-muted); transition: color .15s; }
+.vc-nav-link:hover { background: var(--nav-hover); color: #fff; }
+.vc-nav-link:hover svg { color: var(--nav-text); }
+.vc-nav-link[aria-current="page"] { background: var(--nav-active-bg); color: #fff; font-weight: 600; }
+.vc-nav-link[aria-current="page"] svg { color: var(--nav-active); }
+.vc-nav-link[aria-current="page"]::before {
+  content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 2px 2px 0;
+  background: var(--nav-active);
+}
+.vc-nav :focus-visible { outline-color: var(--nav-active); }
+
+/* Plage 2–8 °C : petite échelle graduée, signature visuelle (logo, en-têtes) */
+.vc-scale { display: block; height: 6px; border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10%),
+    linear-gradient(90deg, transparent 0 20%, var(--band) 20% 80%, transparent 80%);
+  opacity: .9; }
